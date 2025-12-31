@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Custo de Viagem - Divisão Personalizada</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header h1 i {
+            color: #f1c40f;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .app-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .input-section {
+            flex: 1;
+            min-width: 350px;
+            padding: 30px;
+            border-right: 1px solid #eee;
+        }
+
+        .results-section {
+            flex: 1;
+            min-width: 350px;
+            padding: 30px;
+            background-color: #f9f9f9;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4a6491;
+        }
+
+        input[type="number"], input[type="text"], select {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input[type="number"]:focus, input[type="text"]:focus, select:focus {
+            border-color: #4a6491;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(74, 100, 145, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .segments-container {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .segment-card {
+            background-color: #f5f7fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #4a6491;
+            position: relative;
+        }
+
+        .segment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .segment-title {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .remove-segment {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .remove-segment:hover {
+            background-color: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .segment-fields {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        .segment-field {
+            margin-bottom: 10px;
+        }
+
+        .segment-field label {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .segment-field input {
+            padding: 10px 10px 10px 35px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 16px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .add-segment-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .add-segment-btn:hover {
+            background: linear-gradient(to right, #2980b9, #1f618d);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+        }
+
+        .calculate-btn {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .calculate-btn:hover {
+            background: linear-gradient(to right, #27ae60, #219653);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .reset-btn {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .reset-btn:hover {
+            background: linear-gradient(to right, #c0392b, #a93226);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(192, 57, 43, 0.3);
+        }
+
+        .results-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f1f1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .highlight .result-value {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .cost-per-person {
+            background: linear-gradient(to right, #9b59b6, #8e44ad);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .division-container {
+            margin-top: 25px;
+            background: linear-gradient(to right, #f9f9f9, #ffffff);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e8e8e8;
+        }
+
+        .division-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .division-result {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #ddd;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .division-result .result-label {
+            font-size: 1.2rem;
+        }
+
+        .division-result .result-value {
+            font-size: 1.5rem;
+            color: #27ae60;
+        }
+
+        .segments-summary {
+            margin-top: 20px;
+            background-color: #f5f7fa;
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .segment-summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .segment-summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .fuel-icon {
+            color: #f1c40f;
+            font-size: 1.2rem;
+        }
+
+        .distance-icon {
+            color: #3498db;
+            font-size: 1.2rem;
+        }
+
+        .people-icon {
+            color: #9b59b6;
+            font-size: 1.2rem;
+        }
+
+        .price-icon {
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+
+        .segment-icon {
+            color: #2ecc71;
+            font-size: 1.2rem;
+        }
+
+        .division-icon {
+            color: #e67e22;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            background-color: #f9f9f9;
+        }
+
+        @media (max-width: 768px) {
+            .app-content {
+                flex-direction: column;
+            }
+            
+            .input-section {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .segment-fields {
+                grid-template-columns: 1fr;
+            }
+            
+            .division-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group button {
+                min-width: 100%;
+            }
+        }
+
+        .consumption-note {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .empty-segments {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .segments-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .segments-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .segments-container::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+
+        .segments-container::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        .note {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gas-pump"></i> Calculadora de Viagem com Divisão</h1>
+            <p>Calcule o custo com combustível e divida a conta como preferir</p>
+        </header>
+        
+        <div class="app-content">
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="consumption"><i class="fas fa-gas-pump fuel-icon"></i> Consumo do veículo (km/l)</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <input type="number" id="consumption" min="1" step="0.1" value="12" placeholder="Quilômetros por litro">
+                    </div>
+                    <div class="consumption-note">Consumo médio: carro popular (12-15 km/l), SUV (8-12 km/l)</div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="fuelPrice"><i class="fas fa-dollar-sign price-icon"></i> Preço do combustível (R$/litro)</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-gas-pump"></i>
+                        <input type="number" id="fuelPrice" min="0.1" step="0.01" value="5.50" placeholder="Preço por litro">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="passengers"><i class="fas fa-users people-icon"></i> Número de passageiros</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="number" id="passengers" min="1" value="1" placeholder="Quantidade de pessoas">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="roundTrip">
+                        <label for="roundTrip">Calcular ida e volta para todos os trechos</label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-route segment-icon"></i> Trechos da Viagem</label>
+                    <div class="segments-container" id="segmentsContainer">
+                        <!-- Trechos serão adicionados aqui dinamicamente -->
+                        <div class="empty-segments" id="emptySegmentsMessage">
+                            <i class="fas fa-route" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                            <p>Nenhum trecho adicionado ainda. Clique em "Adicionar Trecho" para começar.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="add-segment-btn" id="addSegmentBtn">
+                        <i class="fas fa-plus-circle"></i> Adicionar Trecho
+                    </button>
+                    <button class="calculate-btn" id="calculateBtn">
+                        <i class="fas fa-calculator"></i> Calcular Custo
+                    </button>
+                    <button class="reset-btn" id="resetBtn">
+                        <i class="fas fa-redo"></i> Limpar Tudo
+                    </button>
+                </div>
+            </section>
+            
+            <section class="results-section">
+                <h2 class="result-title"><i class="fas fa-chart-pie"></i> Resultados da Viagem</h2>
+                
+                <div class="results-container">
+                    <div class="result-item">
+                        <span class="result-label">Total de trechos:</span>
+                        <span class="result-value" id="totalSegments">0</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Distância total:</span>
+                        <span class="result-value" id="totalDistance">0 km</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Combustível necessário:</span>
+                        <span class="result-value" id="fuelNeeded">0 L</span>
+                    </div>
+                    
+                    <div class="result-item highlight">
+                        <span class="result-label">Custo total do combustível:</span>
+                        <span class="result-value" id="totalCost">R$ 0,00</span>
+                    </div>
+                </div>
+                
+                <div class="results-container">
+                    <h3 class="result-title"><i class="fas fa-list-ol"></i> Resumo dos Trechos</h3>
+                    <div class="segments-summary" id="segmentsSummary">
+                        <div class="empty-segments">
+                            <p>Adicione trechos para ver o resumo aqui.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NOVA SEÇÃO: DIVISÃO PERSONALIZADA DA CONTA -->
+                <div class="division-container">
+                    <h3 class="result-title"><i class="fas fa-divide division-icon"></i> Divisão da Conta</h3>
+                    
+                    <div class="division-inputs">
+                        <div class="input-group">
+                            <label for="divisionPeople">Dividir a conta por quantas pessoas?</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user-friends"></i>
+                                <input type="number" id="divisionPeople" min="1" value="1" placeholder="Número de pessoas para dividir">
+                            </div>
+                            <div class="note">Pode ser diferente do número de passageiros</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="divisionMethod">Método de divisão</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-balance-scale"></i>
+                                <select id="divisionMethod">
+                                    <option value="equal">Divisão igual</option>
+                                    <option value="perPassenger">Por passageiro</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="division-result">
+                        <span class="result-label">Valor por pessoa:</span>
+                        <span class="result-value" id="divisionResult">R$ 0,00</span>
+                    </div>
+                    
+                    <div class="note" style="margin-top: 15px;">
+                        <i class="fas fa-info-circle"></i> 
+                        <span id="divisionNote">A conta será dividida igualmente entre 1 pessoa.</span>
+                    </div>
+                </div>
+                
+                <div class="results-container">
+                    <h3 class="result-title"><i class="fas fa-lightbulb"></i> Dicas para economizar</h3>
+                    <ul style="padding-left: 20px; color: #555; line-height: 1.6;">
+                        <li>Mantenha os pneus calibrados para melhorar o consumo</li>
+                        <li>Evite acelerar e frear bruscamente</li>
+                        <li>Use ar-condicionado com moderação</li>
+                        <li>Verifique os preços de combustível em postos diferentes</li>
+                        <li>Planeje a rota para evitar trechos com muito trânsito</li>
+                        <li>Combine com os amigos sobre a divisão dos custos antes da viagem</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Calculadora de Custo de Viagem com Divisão Personalizada &copy; 2025 - Desenvolvido para facilitar seu planejamento</p>
+            <p>Os resultados são estimativas. Considere fatores como trânsito e condições da estrada.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const consumptionInput = document.getElementById('consumption');
+        const fuelPriceInput = document.getElementById('fuelPrice');
+        const passengersInput = document.getElementById('passengers');
+        const roundTripCheckbox = document.getElementById('roundTrip');
+        const addSegmentBtn = document.getElementById('addSegmentBtn');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const segmentsContainer = document.getElementById('segmentsContainer');
+        const emptySegmentsMessage = document.getElementById('emptySegmentsMessage');
+        const segmentsSummary = document.getElementById('segmentsSummary');
+        
+        // Novos elementos para divisão
+        const divisionPeopleInput = document.getElementById('divisionPeople');
+        const divisionMethodSelect = document.getElementById('divisionMethod');
+        const divisionResultElement = document.getElementById('divisionResult');
+        const divisionNoteElement = document.getElementById('divisionNote');
+        
+        // Elementos de resultados
+        const totalSegmentsElement = document.getElementById('totalSegments');
+        const totalDistanceElement = document.getElementById('totalDistance');
+        const fuelNeededElement = document.getElementById('fuelNeeded');
+        const totalCostElement = document.getElementById('totalCost');
+        
+        // Array para armazenar os trechos
+        let segments = [];
+        let segmentIdCounter = 1;
+        
+        // Adicionar um novo trecho
+        function addSegment() {
+            const segmentId = segmentIdCounter++;
+            
+            const segmentCard = document.createElement('div');
+            segmentCard.className = 'segment-card';
+            segmentCard.id = `segment-${segmentId}`;
+            
+            segmentCard.innerHTML = `
+                <div class="segment-header">
+                    <div class="segment-title">Trecho ${segmentId}</div>
+                    <button type="button" class="remove-segment" data-segment-id="${segmentId}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="segment-fields">
+                    <div class="segment-field">
+                        <label for="segment-name-${segmentId}">Nome do trecho (opcional)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-map-signs"></i>
+                            <input type="text" id="segment-name-${segmentId}" class="segment-name" placeholder="Ex: São Paulo a Campinas" value="Trecho ${segmentId}">
+                        </div>
+                    </div>
+                    <div class="segment-field">
+                        <label for="segment-distance-${segmentId}">Distância (km)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-road"></i>
+                            <input type="number" id="segment-distance-${segmentId}" class="segment-distance" min="1" value="50" placeholder="Distância em km">
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Esconder mensagem de trechos vazios
+            emptySegmentsMessage.style.display = 'none';
+            
+            // Adicionar o trecho ao container
+            segmentsContainer.appendChild(segmentCard);
+            
+            // Adicionar ao array de segmentos
+            segments.push({
+                id: segmentId,
+                name: `Trecho ${segmentId}`,
+                distance: 50
+            });
+            
+            // Adicionar eventos de input para os campos do trecho
+            const nameInput = segmentCard.querySelector('.segment-name');
+            const distanceInput = segmentCard.querySelector('.segment-distance');
+            const removeBtn = segmentCard.querySelector('.remove-segment');
+            
+            nameInput.addEventListener('input', function() {
+                updateSegment(segmentId, 'name', this.value);
+            });
+            
+            distanceInput.addEventListener('input', function() {
+                updateSegment(segmentId, 'distance', parseFloat(this.value) || 0);
+            });
+            
+            // Adicionar evento para remover o trecho
+            removeBtn.addEventListener('click', function() {
+                removeSegment(segmentId);
+            });
+            
+            // Atualizar contador de trechos
+            updateTotalSegments();
+            
+            // Calcular automaticamente
+            calculateTripCost();
+        }
+        
+        // Atualizar um trecho existente
+        function updateSegment(id, field, value) {
+            const segmentIndex = segments.findIndex(seg => seg.id === id);
+            if (segmentIndex !== -1) {
+                segments[segmentIndex][field] = value;
+                calculateTripCost();
+            }
+        }
+        
+        // Remover um trecho
+        function removeSegment(id) {
+            // Remover do array
+            segments = segments.filter(seg => seg.id !== id);
+            
+            // Remover do DOM
+            const segmentElement = document.getElementById(`segment-${id}`);
+            if (segmentElement) {
+                segmentElement.remove();
+            }
+            
+            // Mostrar mensagem se não houver trechos
+            if (segments.length === 0) {
+                emptySegmentsMessage.style.display = 'block';
+            }
+            
+            // Atualizar contador de trechos
+            updateTotalSegments();
+            
+            // Calcular automaticamente
+            calculateTripCost();
+        }
+        
+        // Atualizar contador de trechos
+        function updateTotalSegments() {
+            totalSegmentsElement.textContent = segments.length;
+        }
+        
+        // Calcular custo da viagem
+        function calculateTripCost() {
+            // Validar se há trechos
+            if (segments.length === 0) {
+                resetResults();
+                updateSegmentsSummary();
+                updateDivisionResult();
+                return;
+            }
+            
+            // Obter valores dos inputs
+            const consumption = parseFloat(consumptionInput.value);
+            const fuelPrice = parseFloat(fuelPriceInput.value);
+            const passengers = parseInt(passengersInput.value);
+            const isRoundTrip = roundTripCheckbox.checked;
+            
+            // Validar entradas
+            if (!consumption || !fuelPrice || !passengers) {
+                alert('Por favor, preencha todos os campos com valores válidos.');
+                return;
+            }
+            
+            // Calcular distância total somando todos os trechos
+            let totalDistance = 0;
+            segments.forEach(segment => {
+                totalDistance += segment.distance || 0;
+            });
+            
+            // Aplicar ida e volta se selecionado
+            if (isRoundTrip) {
+                totalDistance *= 2;
+            }
+            
+            // Calcular combustível necessário
+            const fuelNeeded = totalDistance / consumption;
+            
+            // Calcular custo total
+            const totalCost = fuelNeeded * fuelPrice;
+            
+            // Atualizar resultados na interface
+            totalDistanceElement.textContent = `${totalDistance.toFixed(1)} km`;
+            fuelNeededElement.textContent = `${fuelNeeded.toFixed(2)} L`;
+            totalCostElement.textContent = `R$ ${totalCost.toFixed(2)}`;
+            
+            // Atualizar resumo dos trechos
+            updateSegmentsSummary(totalDistance, isRoundTrip);
+            
+            // Calcular divisão
+            updateDivisionResult(totalCost, passengers);
+        }
+        
+        // Atualizar divisão da conta
+        function updateDivisionResult(totalCost = 0, passengers = 1) {
+            // Obter valores da divisão
+            const divisionPeople = parseInt(divisionPeopleInput.value) || 1;
+            const divisionMethod = divisionMethodSelect.value;
+            
+            // Calcular valor por pessoa
+            let costPerPerson = 0;
+            
+            if (divisionMethod === 'equal') {
+                // Divisão igual entre todas as pessoas especificadas
+                costPerPerson = totalCost / divisionPeople;
+            } else if (divisionMethod === 'perPassenger') {
+                // Divisão pelo número de passageiros
+                const actualPassengers = Math.max(passengers, 1);
+                costPerPerson = totalCost / actualPassengers;
+            }
+            
+            // Atualizar resultado
+            divisionResultElement.textContent = `R$ ${costPerPerson.toFixed(2)}`;
+            
+            // Atualizar nota explicativa
+            let noteText = '';
+            if (divisionMethod === 'equal') {
+                noteText = `A conta de R$ ${totalCost.toFixed(2)} será dividida igualmente entre ${divisionPeople} pessoa${divisionPeople > 1 ? 's' : ''}.`;
+            } else if (divisionMethod === 'perPassenger') {
+                noteText = `A conta de R$ ${totalCost.toFixed(2)} será dividida entre ${passengers} passageiro${passengers > 1 ? 's' : ''}.`;
+            }
+            divisionNoteElement.textContent = noteText;
+        }
+        
+        // Atualizar resumo dos trechos
+        function updateSegmentsSummary(totalDistance = 0, isRoundTrip = false) {
+            // Limpar resumo atual
+            segmentsSummary.innerHTML = '';
+            
+            if (segments.length === 0) {
+                segmentsSummary.innerHTML = '<div class="empty-segments"><p>Adicione trechos para ver o resumo aqui.</p></div>';
+                return;
+            }
+            
+            // Criar resumo para cada trecho
+            segments.forEach(segment => {
+                const segmentDistance = isRoundTrip ? (segment.distance * 2) : segment.distance;
+                const percentage = totalDistance > 0 ? ((segmentDistance / totalDistance) * 100).toFixed(1) : 0;
+                
+                const summaryItem = document.createElement('div');
+                summaryItem.className = 'segment-summary-item';
+                summaryItem.innerHTML = `
+                    <span>${segment.name}:</span>
+                    <span><strong>${segmentDistance.toFixed(1)} km</strong> (${percentage}%)</span>
+                `;
+                
+                segmentsSummary.appendChild(summaryItem);
+            });
+            
+            // Adicionar total
+            const totalItem = document.createElement('div');
+            totalItem.className = 'segment-summary-item';
+            totalItem.style.fontWeight = 'bold';
+            totalItem.style.borderTop = '2px solid #2c3e50';
+            totalItem.style.marginTop = '10px';
+            totalItem.style.paddingTop = '10px';
+            totalItem.innerHTML = `
+                <span>Distância total:</span>
+                <span>${totalDistance.toFixed(1)} km</span>
+            `;
+            
+            segmentsSummary.appendChild(totalItem);
+        }
+        
+        // Resetar resultados
+        function resetResults() {
+            totalDistanceElement.textContent = '0 km';
+            fuelNeededElement.textContent = '0 L';
+            totalCostElement.textContent = 'R$ 0,00';
+            divisionResultElement.textContent = 'R$ 0,00';
+            divisionNoteElement.textContent = 'A conta será dividida igualmente entre 1 pessoa.';
+        }
+        
+        // Resetar todos os campos para valores padrão
+        function resetCalculator() {
+            // Limpar todos os trechos
+            segments = [];
+            segmentIdCounter = 1;
+            
+            // Limpar container de trechos
+            segmentsContainer.innerHTML = '';
+            
+            // Mostrar mensagem de trechos vazios
+            emptySegmentsMessage.style.display = 'block';
+            
+            // Resetar outros campos
+            consumptionInput.value = 12;
+            fuelPriceInput.value = 5.50;
+            passengersInput.value = 1;
+            roundTripCheckbox.checked = false;
+            
+            // Resetar divisão
+            divisionPeopleInput.value = 1;
+            divisionMethodSelect.value = 'equal';
+            
+            // Resetar resultados
+            resetResults();
+            updateTotalSegments();
+            updateSegmentsSummary();
+        }
+        
+        // Adicionar eventos
+        addSegmentBtn.addEventListener('click', addSegment);
+        calculateBtn.addEventListener('click', calculateTripCost);
+        resetBtn.addEventListener('click', resetCalculator);
+        
+        // Calcular automaticamente quando qualquer input mudar
+        const inputs = [consumptionInput, fuelPriceInput, passengersInput, roundTripCheckbox, divisionPeopleInput, divisionMethodSelect];
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateTripCost);
+        });
+        
+        // Adicionar um trecho inicial ao carregar a página
+        window.addEventListener('DOMContentLoaded', function() {
+            addSegment();
+            calculateTripCost();
+        });
+    </script>
+</body>
+</html>
